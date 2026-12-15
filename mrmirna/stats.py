@@ -25,3 +25,38 @@ def correlate(features: pd.DataFrame, expr: pd.DataFrame) -> pd.DataFrame:
     out = pd.DataFrame(rows).dropna(subset=["p"])
     out["q_fdr"] = multipletests(out["p"], method="fdr_bh")[1]
     return out.sort_values("p").reset_index(drop=True)
+
+
+def correlate_adjusted(features: pd.DataFrame, expr: pd.DataFrame, covariates: pd.DataFrame) -> pd.DataFrame:
+    """Partial Spearman correlation: rank both sides, regress out covariates, correlate the residuals.
+
+    covariates holds numeric columns (one-hot encode categories first); p-values use n - 2 - k degrees
+    of freedom. Benjamini-Hochberg FDR across all tests.
+    """
+    from scipy import stats
+
+    common = features.index.intersection(expr.index).intersection(covariates.index)
+    f, e, c = features.loc[common], expr.loc[common], covariates.loc[common]
+    Z = np.column_stack([np.ones(len(common)), c.to_numpy(dtype=float)])
+    proj = Z @ np.linalg.pinv(Z)
+
+    def resid(v):
+        r = stats.rankdata(v)
+        return r - proj @ r
+
+    rf = {fc: resid(f[fc].to_numpy()) for fc in f.columns}
+    re_ = {mc: resid(e[mc].to_numpy()) for mc in e.columns}
+    dof = len(common) - 2 - c.shape[1]
+    rows = []
+    for fc, a in rf.items():
+        for mc, b in re_.items():
+            den = np.sqrt((a @ a) * (b @ b))
+            if den == 0:
+                continue
+            r = float(a @ b / den)
+            t = r * np.sqrt(dof / max(1e-12, 1 - r * r))
+            rows.append({"feature": fc, "mirna": mc, "n": len(common), "rho_partial": r,
+                         "p": 2 * stats.t.sf(abs(t), dof)})
+    out = pd.DataFrame(rows)
+    out["q_fdr"] = multipletests(out["p"], method="fdr_bh")[1]
+    return out.sort_values("p").reset_index(drop=True)

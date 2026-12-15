@@ -24,9 +24,9 @@ LLM (API): literature summaries, explanations, baseline for comparison
 | Step | Status |
 |---|---|
 | Segmentation (MONAI BraTS) | ✅ dry run works, see `docs/dryrun-2026-12-15.md` |
-| DICOM → NIfTI, preprocessing | ⏳ |
-| Radiomics (pyradiomics) | ⏳ |
-| miRNA data (GDC) + statistics | ✅ first pilot (27 TCGA-GBM patients, VASARI features), see `docs/tcga-gbm-vasari-mirna-2026-12-15.md` |
+| DICOM → NIfTI, preprocessing | ✅ CT (TCGA-BLCA), `mrmirna/ct.py` |
+| Radiomics (pyradiomics) | ✅ whole-bladder CT radiomics, 100 TCGA-BLCA patients |
+| miRNA data (GDC) + statistics | ✅ first pilot (27 TCGA-GBM patients, VASARI features), see `docs/tcga-gbm-vasari-mirna-2026-12-15.md`; second pilot (99 TCGA-BLCA patients, CT radiomics, hospital-adjusted), see `docs/tcga-blca-ct-mirna-2026-12-16.md` |
 | Fusion model | ⏳ |
 | LLM comparison | ⏳ |
 
