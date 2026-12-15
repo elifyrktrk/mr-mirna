@@ -26,7 +26,7 @@ LLM (API): literature summaries, explanations, baseline for comparison
 | Segmentation (MONAI BraTS) | ✅ dry run works, see `docs/dryrun-2026-12-15.md` |
 | DICOM → NIfTI, preprocessing | ⏳ |
 | Radiomics (pyradiomics) | ⏳ |
-| miRNA data (GDC) + statistics | ⏳ |
+| miRNA data (GDC) + statistics | ✅ first pilot (27 TCGA-GBM patients, VASARI features), see `docs/tcga-gbm-vasari-mirna-2026-12-15.md` |
 | Fusion model | ⏳ |
 | LLM comparison | ⏳ |
 
