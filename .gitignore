@@ -1,0 +1,18 @@
+# Patient data and large files must never enter the repo
+data/
+*.nii
+*.nii.gz
+*.dcm
+*.tar
+*.zip
+models/
+bundles/
+out/
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.env
+*.egg-info/
