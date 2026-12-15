@@ -40,7 +40,7 @@ mrmirna-segment --data data/Task01_BrainTumour --model bundles/brats_mri_segment
 mrmirna-figure  --data data/Task01_BrainTumour --out out --png slices.png
 ```
 
-No GPU required; ~8 seconds per case on CPU.
+~8 seconds per case on CPU.
 
 ## Data rule
 
